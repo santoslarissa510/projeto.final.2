@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubra sua Próxima Leitura</title>
+    <style>
+        :root {
+            --primary-color: #c40d35;
+            --bg-color: #f7f5f0;
+            --card-color: #d6a6a6;
+            --accent-color: #811826;
+        }
+        body { font-family: 'Georgia', serif; background-color: var(--bg-color); color: #333; padding: 20px; display: flex; justify-content: center; }
+        .quiz-card { background: var(--card-color); max-width: 600px; width: 100%; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        h1 { text-align: center; color: var(--primary-color); margin-bottom: 5px; }
+        .subtitle { text-align: center; font-style: italic; color: #666; margin-bottom: 30px; }
+        .question-group { margin-bottom: 25px; }
+        .question-text { font-size: 1.15rem; font-weight: bold; color: var(--primary-color); margin-bottom: 12px; }
+        .option-box { display: block; padding: 12px 15px; margin-bottom: 10px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; }
+        .option-box:hover { border-color: var(--accent-color); background-color: #fdfbf7; }
+        .option-box input { margin-right: 10px; }
+        .btn-submit { width: 100%; background-color: var(--primary-color); color: white; border: none; padding: 15px; font-size: 1rem; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+        .btn-submit:hover { background-color: var(--accent-color); }
+        #result-container { display: none; margin-top: 30px; padding: 20px; border-radius: 8px; background-color: #f0ebe1; border-left: 5px solid var(--accent-color); text-align: center; }
+        .book-title { font-size: 1.4rem; font-weight: bold; color: var(--primary-color); margin: 10px 0; }
+        .book-desc { font-style: italic; color: #555; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+    <h1>Seu Próximo Livro</h1>
+    <p class="subtitle">Responda às perguntas e descubra sua leitura ideal</p>
+    
+    <form id="bookQuiz">
+        <div class="question-group">
+            <p class="question-text">1. Qual seria o seu cenário de férias perfeito?</p>
+            <label class="option-box">
+                <input type="radio" name="q1" value="mistrio" required> Uma cabana isolada no topo de uma montanha enevoada.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q1" value="romance"> Uma vila charmosa na Itália com belas paisagens.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q1" value="fantasia"> Um festival medieval em um vilarejo antigo europeu.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q1" value="sci-fi"> Uma metrópole tecnológica e futurista como Tóquio.
+            </label>
+        </div>
+
+        <div class="question-group">
+            <p class="question-text">2. O que mais te prende em uma história?</p>
+            <label class="option-box">
+                <input type="radio" name="q2" value="mistrio" required> Segredos ocultos, pistas intrigantes e reviravoltas.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q2" value="romance"> Relações profundas, química e evolução dos personagens.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q2" value="fantasia"> Sistemas de magia ricos e universos totalmente novos.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q2" value="sci-fi"> Discussões sobre o futuro da humanidade e tecnologia.
+            </label>
+        </div>
+
+        <div class="question-group">
+            <p class="question-text">3. Qual tipo de personagem você se identifica mais?</p>
+            <label class="option-box">
+                <input type="radio" name="q3" value="mistrio" required>Stalker:que observa tudo de longe, sempre desconfiado de todos.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q3" value="romance"> Romântico incurável: que acredita no amor verdadeiro e sempre torce por finais felizes.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q3" value="fantasia"> Aventureiro: que busca descobrir novos mundos e enfrentar desafios.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q3" value="sci-fi"> Discussões sobre o futuro da humanidade e tecnologia.
+            </label>
+        </div>
+
+        <div class="question-group">
+            <p class="question-text">4. Qual é o ritmo ideal de leitura para você?</p>
+            <label class="option-box">
+                <input type="radio" name="q4" value="mistrio" required> Frenético, daqueles que te fazem perder o sono para saber o final.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q4" value="romance"> Confortável, que te faz sorrir e aquece o coração ao longo dos capítulos.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q4" value="fantasia"> Imersivo e detalhado, construindo um mundo aos poucos.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q4" value="scifi"> Reflexivo, que te faz pausar a leitura para pensar sobre a vida.
+            </label>
+        </div>
+
+        <div class="question-group">
+            <p class="question-text">5. Escolha um objeto que combine com o seu humor atual:</p>
+            <label class="option-box">
+                <input type="radio" name="q5" value="mistrio" required> Uma velha chave misteriosa que abre uma gaveta trancada.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q5" value="romance"> Uma carta de amor escrita à mão encontrada dentro de um livro usado.
+            </label>
+             <label class="option-box">
+                <input type="radio" name="q5" value="fantasia"> Um amuleto de pedra que brilha fracamente no escuro.
+            </label>
+            <label class="option-box">
+                <input type="radio" name="q5" value="scifi"> Um dispositivo antigo que parou de funcionar de forma inexplicável.
+            </label>
+        </div>
+
+        <button type="submit" class="btn-submit">Descobrir Indicação</button>
+    </form>
+
+    <div id="result-container">
+        <h3>Sua indicação ideal é:</h3>
+        <p class="book-title" id="bookTitle"></p>
+        <p class="book-desc" id="bookDesc"></p>
+    </div>
+</div>
+
+<script>
+    const recommendations = {
+        mistrio: {
+            title: "Verity",
+            desc: "Um thriller psicológico de Colleen Hoover, que narra a historia de Lowen Ashleigh, uma escritora falida contratada para finalizar a série de livros de sucesso de Verity Crawford, uma autora renomada que ficou incapacitada após um misterioso acidente."
+        },
+        romance: {
+            title: "Melhor do Que Nos Filmes",
+            desc: "Uma comédia romântica juvenil, divertida e apaixonante que acompanha Liz Buxbaum, uma adolescente fã de comédias românticas, que decide conquistar seu crush de infância, Michael, que voltou para a cidade."
+        },
+        fantasia: {
+            title: "O Nome do Vento",
+            desc: "Uma fantasia épica e envolvente, que conta a história de Kvothe, um homem lendário, que agora vive desfarçado como um simples estalajadeiro chamado Kote."
+        },
+        scifi: {
+            title: "Matéria Escura",
+            desc: "Uma ficção científica eletrizante sobre realidades alternativas, escolhas de vida e física quântica. Ritmo frenético do início ao fim."
+        }
+    };
+
+    document.getElementById('bookQuiz').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const scores = { mistrio: 0, romance: 0, fantasia: 0, scifi: 0 };
+        
+        for (let value of formData.values()) {
+            if (scores[value] !== undefined) {
+                scores[value]++;
+            }
+        }
+        
+        let winnerGenre = 'mistrio';
+        let maxScore = -1;
+        
+        for (let genre in scores) {
+            if (scores[genre] > maxScore) {
+                maxScore = scores[genre];
+                winnerGenre = genre;
+            }
+        }
+        
+        const rec = recommendations[winnerGenre];
+        document.getElementById('bookTitle').textContent = rec.title;
+        document.getElementById('bookDesc').textContent = rec.desc;
+        
+        const resultContainer = document.getElementById('result-container');
+        resultContainer.style.display = 'block';
+        resultContainer.scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
